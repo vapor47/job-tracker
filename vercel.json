@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "app/api/jobs/import/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}
