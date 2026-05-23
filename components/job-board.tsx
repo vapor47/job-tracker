@@ -14,6 +14,7 @@ import { useCallback, useState } from "react";
 import { AddJobForm } from "./add-job-form";
 import { JobCard } from "./job-card";
 import { JobDetailSheet } from "./job-detail-sheet";
+import { JobSearch } from "./job-search";
 import { STAGES, STAGE_LABELS, type Job, type Stage } from "@/lib/types";
 
 function StageColumn({
@@ -77,7 +78,6 @@ export function JobBoard({ initialJobs }: Props) {
     }
   }, []);
 
-  // TODO: investigate if below functions should be made callbacks for efficiency. potential recreation of functions on every render
   async function moveJob(jobId: string, stage: Stage) {
     const prev = jobs;
     setJobs((list) =>
@@ -117,7 +117,6 @@ export function JobBoard({ initialJobs }: Props) {
     moveJob(job.id, newStage);
   }
 
-  // TODO: investigate efficiency of current impl vs iterating through jobs. potentially O(n^2) vs O(n)?
   const jobsByStage = STAGES.reduce(
     (acc, stage) => {
       acc[stage] = jobs.filter((j) => j.stage === stage);
@@ -131,12 +130,17 @@ export function JobBoard({ initialJobs }: Props) {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <header className="border-b border-zinc-200 bg-white px-4 py-5 dark:border-zinc-800 dark:bg-zinc-950 sm:px-6">
-        <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-          Job Application Tracker
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500">
-          Import postings from a URL and track your pipeline.
-        </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+              Job Application Tracker
+            </h1>
+            <p className="mt-1 text-sm text-zinc-500">
+              Import postings from a URL and track your pipeline.
+            </p>
+          </div>
+          <JobSearch jobs={jobs} onSelect={setSelected} />
+        </div>
         <div className="mt-4">
           <AddJobForm onImported={loadJobs} />
         </div>
